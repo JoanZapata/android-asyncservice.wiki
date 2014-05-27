@@ -15,12 +15,12 @@ public class MyService {
 }
 ```
 
-Pretty simple. Now, let's say the server **reject** the call with a status code **409** (conflict) if the provided username is already taken. In our code, it means ```restClient.registerUser(username)``` can throw an ```HttpClientErrorException```. With the default Android behavior, this will cause the app to crash.
+Now, let's say the server **reject** the call with a status code **409** (conflict) if the provided username is already taken. In our code, it means ```restClient.registerUser(username)``` can throw an ```HttpClientErrorException```. With the default Android behavior, this will cause the app to crash.
 
 ### Solution concept
 
 Let's rely on event once again.
-The global pattern to manage these kinds of errors is the following:
+The global pattern to manage these kinds of errors would be the following:
 
 ```java
 @KissService
@@ -50,7 +50,7 @@ public class MyService implements BaseService {
 }
 ```
 
-Relying on event has a great impact on the ```Activity```'s code, as you can see.
+Relying on event has a very positive impact on the ```Activity```'s code, as you can see.
 
 ```java
 @OnMessage
@@ -63,14 +63,13 @@ But the service's code is now very ugly with ```try..catch``` and ```if..else```
 
 ### Final solution
 
-Kiss generalizes this pattern, here's what your final code looks like.
+Kiss generalizes this pattern like this:
 
 ```java
 @KissService(errorMapper = StatusCodeMapper.class)
 public class MyService {
    ...
 
-   /** Register a new user with the given username */
    @ErrorManagement({
       @On(code = 409, send = UsernameTakenError.class),
       @On(code = 400, send = IllegalUsernameError.class)})
