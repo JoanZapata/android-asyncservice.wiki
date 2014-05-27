@@ -1,1 +1,3 @@
-Welcome to the android-kiss wiki!
+
+# Cookbook
+* Learn how to [handle exceptions](Handle Exceptions).
