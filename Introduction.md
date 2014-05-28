@@ -28,14 +28,6 @@ void onError(UserDoesNotExist error){
 
 A good side of it is that instead of having an error callback where you need to manage all different cases, using messages you can send **strongly-typed errors** (see ```UserDoesNotExist``` above), with only the relevant fields in it.
 
-# Where to find it
-
-Kiss is hosted on Maven Central, add this line to your gradle dependencies:
-
-```groovy
-compile('com.joanzapata.android.kiss:android-kiss:0.0.+@aar') { transitive = true }
-```
-
 # [Get Started](Basics)
 
 # How does it work?
