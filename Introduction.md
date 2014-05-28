@@ -28,15 +28,12 @@ void onError(UserDoesNotExist error){
 
 Another good side of it is that instead of having a single error callback where you need to manage all different cases with ```instanceof```, using messages you can send **strongly-typed errors** (see ```UserDoesNotExist``` above), with only the relevant fields in it.
 
-# [Get Started](Basics)
+# Learn
 
-# How does it work?
-
-First of all, **Kiss** does not rely heavily upon reflection. It's an annotation processor, which generates code that will call your code directly at runtime, without reflection. The only bit of reflection is done to find and instantiate the injector for your class when you call ```inject()```.
-
-// TODO schema
-
-It generates a subclass of your ```KissService``` managing cache and threading for you, and an ```Injector``` for each class using ```@InjectService``` or ```@InjectResponse```, to avoid using reflection when you call ```Kiss.inject()```.
+* **[Learn the basics](Basics)**
+* How to [enhance your service](Enhance Service)
+* How to [handle exceptions](Handle Exceptions).
+* [Behind the scenes](Behind The Scenes)
 
 ## License
 
@@ -55,5 +52,3 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 ```
-
-[![Build Status](https://travis-ci.org/JoanZapata/android-kiss.svg?branch=master)](https://travis-ci.org/JoanZapata/android-kiss)
