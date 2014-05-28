@@ -8,7 +8,9 @@ It can be used for many purposes, but the lib has been developed for the very co
 
 # No more callbacks!
 
-As you all know, on Android you can't make a network call on the UI thread, and on the other hand you can't touch UI element on any other thread than the UI thread. So you need to manage threading/asynchronous methods. For most library, threading implies callbacks, and callbacks implies anonymous classes, with multiple methods to manage different results such as success, failure, etc… Until Java 8 reaches Android, it's very hard to keep the code readable with so many callbacks. **Kiss relies on messages**. The basic idea is that you call a method, and then you wait for it's return type to be sent as a message:
+As you all know, you can't make a network call on the UI thread, and on the other hand you can't touch UI elements on any other thread than this one. So you need to manage threading. For most library, threading is done using asynchronous methods and callback interfaces to implement. On the user side, it usually implies a lot of anonymous classes, with multiple methods to implement to manage different results such as ```onSuccess()```, ```onFailure()```, etc…
+
+**Kiss relies on messages**. The basic idea is that you call a method, and then you wait for it's return type to be sent as a message. Same goes for error handling.
 
 ```java
 void anyMethod(){
@@ -30,10 +32,10 @@ Another good side of it is that instead of having a single error callback where 
 
 # Learn
 
-* **[Learn the basics](Basics)**
-* How to [enhance your service](Enhance Service)
+* **[Learn the basics](Basics)**.
+* How to [enhance your service](Enhance Service).
 * How to [handle exceptions](Handle Exceptions).
-* [Behind the scenes](Behind The Scenes)
+* Want more? See what's [behind the scenes](Behind The Scenes).
 
 # License
 
