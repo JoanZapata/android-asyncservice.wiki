@@ -26,7 +26,7 @@ void onError(UserDoesNotExist error){
 }
 ```
 
-A good side of it is that instead of having an error callback where you need to manage all different cases, using messages you can send **strongly-typed errors** (see ```UserDoesNotExist``` above), with only the relevant fields in it.
+Another good side of it is that instead of having a single error callback where you need to manage all different cases with ```instanceof```, using messages you can send **strongly-typed errors** (see ```UserDoesNotExist``` above), with only the relevant fields in it.
 
 # [Get Started](Basics)
 
