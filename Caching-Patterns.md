@@ -28,7 +28,7 @@ Here's the code.
 
 ```java
 // 1: The user call getContacts()
-@Serial("CACHE") public List<Contact> getContacts() {
+@Serial("CACHE") public void getContacts() {
 
     // 2: Check the cache, and send it if not empty
     List<Contact> cache = getCachedList("CONTACTS", Contact.class);
@@ -36,7 +36,6 @@ Here's the code.
 
     // 3: Make the actual network call
     getContactsAsync();
-    return null;
 }
 
 // Implicit serial "DEFAULT"
