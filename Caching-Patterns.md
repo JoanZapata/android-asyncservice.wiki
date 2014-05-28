@@ -15,6 +15,8 @@ public class DemoService {
 
 That's an expansive operation on the server side and this can sometimes take more than 10 seconds. No way the user could wait so long each time he starts the app. Let's not waste its time.
 
+![Cache Then Call principle](https://raw.githubusercontent.com/JoanZapata/android-kiss/master/graphics/wiki_cache_1.png)
+
 ```java
 // 1: The user call getContacts()
 @Serial("CACHE") public List<Contact> getContacts() {
