@@ -50,12 +50,12 @@ public class MyService implements BaseService {
 }
 ```
 
-Relying on event has a very positive impact on the ```Activity```'s code, as you can see.
+On the ```Activity``` side, it's cool. Code speaks for itself:
 
 ```java
 @OnMessage
 void onUsernameTaken(UsernameTakenError e) {
-   // Do something with e.getMessage()...
+   // Do something with e.getUsername()...
 }
 ```
 
