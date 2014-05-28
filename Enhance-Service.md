@@ -32,10 +32,10 @@ void cache(String key, Serializable object);
 <T extends Serializable> T getCached(String key, Class<T> returnType);
 ```
 
-The last two methods will cache any object in a **persistent key-value storage**, currently backed with [SnappyDB](https://github.com/nhachicha/SnappyDB). SnappyDB is included in the lib, you don't need an extra dependency.
+The last two methods access a **persistent key-value storage**, currently backed with [SnappyDB](https://github.com/nhachicha/SnappyDB). SnappyDB is included in the lib, you don't need an extra dependency.
 
-**Note:** if you store an object ```A``` in the cache, and then update this object in further release (change a field's name, add a field, etc...), next time you'll try to get the value of this cache, it will return null.
+> **Note:** if you store an object ```A``` in the cache, and then update this object in further release (change a field's name, add a field, etc...), the cache is invalidated, so you don't need to care about migration.
 
-In the next part, you'll see typical uses of the cache and how to shorter some common patterns using Kiss features.
+In the next part, you'll see typical uses of the cache and how to shorten some common patterns using Kiss features.
 
 **Next step: [caching patterns](Caching Patterns)**
