@@ -38,4 +38,4 @@ The last two methods access a **persistent key-value storage**, currently backed
 
 In the next part, you'll see typical uses of the cache and how to shorten some common patterns using Kiss features.
 
-**Next step: [caching patterns](Caching Patterns)**
+### Next step: [caching patterns](Caching Patterns)
