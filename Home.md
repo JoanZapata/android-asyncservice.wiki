@@ -35,7 +35,7 @@ Another good side of it is that instead of having a single error callback where 
 * How to [handle exceptions](Handle Exceptions).
 * [Behind the scenes](Behind The Scenes)
 
-## License
+# License
 
 ```
 Copyright 2014 Joan Zapata
