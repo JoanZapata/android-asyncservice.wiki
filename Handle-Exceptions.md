@@ -112,5 +112,5 @@ public class StatusCodeMapper implements ErrorMapper {
 > **Why do we have to use an integer?**
 > Firstly, because it has been designed with HTTP status codes in mind, and it covers most cases. Secondly, it's a lot easier to manage internally. :))
 
-
+### Want more? See what's [behind the scenes](Behind The Scenes).
 
