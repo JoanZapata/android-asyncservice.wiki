@@ -1,4 +1,4 @@
-### Usecase
+## Usecase
 
 We'll take the following KissService as an example.
 
@@ -17,7 +17,7 @@ public class MyService {
 
 Now, let's say the server **reject** the call with a status code **409** (conflict) if the provided username is already taken. In our code, it means ```restClient.registerUser(username)``` can throw an ```HttpClientErrorException```. With the default Android behavior, this will cause the app to crash.
 
-### Solution concept
+## Solution concept
 
 Let's rely on event once again.
 The global pattern to manage these kinds of errors would be the following:
@@ -50,7 +50,7 @@ public class MyService implements BaseService {
 }
 ```
 
-On the ```Activity``` side, it's cool. Code speaks for itself:
+On the ```Activity``` side, it's cool. The code is nice, short and strongly-typed.
 
 ```java
 @OnMessage
@@ -61,9 +61,9 @@ void onUsernameTaken(UsernameTakenError e) {
 
 But the service's code is now very ugly with ```try..catch``` and ```if..else``` blocks.
 
-### Final solution
+## Usage of @ErrorManagement
 
-Kiss generalizes this pattern like this:
+Kiss generalizes the above pattern like this:
 
 ```java
 @KissService(errorMapper = StatusCodeMapper.class)
@@ -94,7 +94,7 @@ public class UsernameTakenError extends ErrorMessage {
 }
 ```
 
-This code speaks from himself: the ```UsernameTakenError``` is constructed using the caller method parameters. And no worry, if you try to declare ```UsernameTakenError``` on a method with no "username" param, it will throw at compile time. No surprise in production.
+This code speaks from itself: the ```UsernameTakenError``` is constructed using the caller method parameters. And no worry, if you try to declare ```UsernameTakenError``` on a method with no "username" parameter, it will throw at compile time. No surprise in production.
 
 The only boilerplate code needed is the ```StatusCodeMapper``` declared at the ```@KissService``` annotation level. It makes a mapping between the thrown exception and an integer.
 
@@ -110,7 +110,7 @@ public class StatusCodeMapper implements ErrorMapper {
 ```
 
 > **Why do we have to use an integer?**
-> Firstly, because it has been designed with HTTP status codes in mind, and it covers most cases. Secondly, it's a lot easier to manage internally for now.
+> Firstly, because it has been designed with HTTP status codes in mind, and it covers most cases. Secondly, it's a lot easier to manage internally. :))
 
 
 
