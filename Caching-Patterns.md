@@ -11,6 +11,7 @@ public class DemoService {
       return //...
    }
 }
+```
 
 That's an expansive operation on the server side and this can sometimes take more than 10 seconds. No way the user could wait so long each time he starts the app. Let's not waste its time.
 
