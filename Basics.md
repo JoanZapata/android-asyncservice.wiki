@@ -18,7 +18,7 @@ public class DemoService {
 
 You need to be aware that your service is **not a singleton**. This is because it needs to know at anytime where it has been injected, in other words who is the source of any message sent by your service. To avoid duplication of complex objects, all fields must be static. You can use ```@Init``` to initialize them, but make sure it's static too.
 
-```
+```java
 @KissService
 public class DemoService {
 
