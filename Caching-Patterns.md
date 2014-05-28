@@ -2,20 +2,27 @@ There's a lot to say about caching, many existing patterns which might fit your 
 
 ## Pattern 1: Cache-Then-Call
 
-This pattern is actually the one that pushed me to write this lib. I described it in an [article](http://blog.joanzapata.com/robust-architecture-for-an-android-app/) right before I started working on Kiss. The need here is to display something to the user as soon as possible. Let's say we want to retrieve the user contacts, and it's the first thing we display when he opens the app.
+This pattern is actually the one that pushed me to write this lib. I described it in an [article](http://blog.joanzapata.com/robust-architecture-for-an-android-app/) right before I started working on Kiss. The need here is to display something to the user as soon as possible.
+
+Let's say we want to retrieve the user contacts.
 
 ```java
 @KissService
 public class DemoService {
    public List<Contact> getContacts(){
-      return //...
+      return // …network operation
    }
 }
 ```
 
-That's an expansive operation on the server side and this can sometimes take more than 10 seconds. No way the user could wait so long each time he starts the app. Let's not waste its time.
+Network operations can be very slow. Let's not waste the user's time!
+For that, we'll display cache data as soon as possible, then update it with real data when it comes in.
+
+> Reminder: As you learned with [Rule #1](https://github.com/JoanZapata/android-kiss/wiki/Basics#rule-1-by-default-all-methods-in-a-kiss-service-runs-in-a-background-thread-one-after-the-other-its-a-safe-place-to-make-network-call-io-operations-and-other-long-running-tasks), by default in a Kiss service, all methods run one after the other. This "flow" is referred to as a "serial". So, all methods run by default with the same serial. To make sure the cache is retrieved as fast as possible, we'll create a new serial to run all cache-related methods.
 
 ![Cache Then Call principle](https://raw.githubusercontent.com/JoanZapata/android-kiss/master/graphics/wiki_cache_1.png)
+
+Here's the code.
 
 ```java
 // 1: The user call getContacts()
@@ -32,7 +39,7 @@ That's an expansive operation on the server side and this can sometimes take mor
 
 protected List<Contact> getContactsAsync() {
     // 3bis: Make the network call
-    List<Contact> contacts = null; //...
+    List<Contact> contacts = // …network operation
 
     // 4: Update the cache
     cacheList("CONTACTS", contacts);
@@ -41,5 +48,25 @@ protected List<Contact> getContactsAsync() {
     return contacts;
 }
 ```
+
+That's **way too much code**! Let's see what Kiss can do for us!
+
+```java
+@CacheThenCall
+public List<Contact> getContacts(){
+   return // …network operation
+}
+```
+
+You're free to use the key you want for the cache. You can include parameter values using brackets.
+
+```java
+@CacheThenCall(key="CONTACTS:{group}")
+public List<Contact> getContacts(int group){
+   return // …network operation
+}
+```
+
+> Actually, you don't even have to say which key you want to use. It will generate one by default, and will even take care of parameters. For example, if your method is ```getUser(String username)```, the default cache key would be ```"DemoService.getUser(joan)"```.
 
 ### Next step: [handle exceptions](Handle Exceptions)
