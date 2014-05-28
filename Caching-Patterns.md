@@ -1,4 +1,4 @@
-There's a lot to say about caching, many existing patterns which might fit your situation or not. That's why Kiss doesn't cache anything by default, but provides you with some methods to implement your own caching strategy, as you've seen before: ```cache(key, value)``` and ```getCached(key)```.
+There's a lot to say about caching, many existing patterns which might fit your situation or not. That's why Kiss doesn't do anything by default, but provides you with some methods to implement your own caching strategy, as you've seen before: ```cache(key, value)``` and ```getCached(key)```.
 
 ## Pattern 1: Cache-Then-Call
 
