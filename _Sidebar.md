@@ -1,5 +1,7 @@
-# Get started
+# [Home](https://github.com/JoanZapata/android-kiss/wiki)
 
-* **[Learn the basics](Basics)**
-* How to [enhance your service](Enhance Service)
+# Learn
+* **[Learn the basics](Basics)**.
+* How to [enhance your service](Enhance Service).
 * How to [handle exceptions](Handle Exceptions).
+* Want more? See what's [behind the scenes](Behind The Scenes).
