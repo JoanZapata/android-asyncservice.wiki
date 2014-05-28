@@ -37,6 +37,7 @@ Here's the code.
     return null;
 }
 
+// Implicit serial "DEFAULT"
 protected List<Contact> getContactsAsync() {
     // 3bis: Make the network call
     List<Contact> contacts = // …network operation
@@ -49,7 +50,9 @@ protected List<Contact> getContactsAsync() {
 }
 ```
 
-That's **way too much code**! Let's see what Kiss can do for us!
+That's **way too much**!
+
+Because it's a common pattern, Kiss has a dedicated annotation for it, so all of this become a one-liner.
 
 ```java
 @CacheThenCall
@@ -67,6 +70,6 @@ public List<Contact> getContacts(int group){
 }
 ```
 
-> Actually, you don't even have to say which key you want to use. It will generate one by default, and will even take care of parameters. For example, if your method is ```getUser(String username)```, the default cache key would be ```"DemoService.getUser(joan)"```.
+> By default, the generated cache key includes the class name, method name, and parameter values. For example, if your method is ```getUser(String username)```, the default cache key could be for example ```"DemoService.getUser(joan)"```.
 
 ### Next step: [handle exceptions](Handle Exceptions)
