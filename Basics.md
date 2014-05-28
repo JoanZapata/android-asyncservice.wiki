@@ -32,7 +32,7 @@ public class DemoService {
 }
 ```
 
-**Rule #2:** Because it's not a singleton, all field in a Kiss service should be static. A compile error will be thrown if you try to use a non-static field, or a non-static ```@Init``` method, to avoid confusion.
+**Rule #2:** Because it's not a singleton, all field in a Kiss service should be static. To avoid confusion, a compile error will be thrown if you try to use a non-static field, or a non-static ```@Init``` method.
 
 ## Context
 
