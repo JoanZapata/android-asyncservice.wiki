@@ -85,4 +85,4 @@ By default, Step 3 and 4 are linked in a private box, that means you can only re
 
 ##### **Rule #4:** A caller only receive the messages originated from its own requests by default. If you want to receive results from anywhere, you can use ```@OnMessage(from = ALL)```. You can use that to make a global listener or logger for example.
 
-**Next step: [enhance your service](Enhance Service)!**
+### Next step: [enhance your service](Enhance Service)
