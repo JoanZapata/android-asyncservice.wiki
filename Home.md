@@ -6,7 +6,7 @@
 
 It can be used for many purposes, but the lib has been developed for the very common situation where you need a layer between your activities and your rest client. It's an alternative to Android's ```AsyncTask```, ```Loader``` and/or ```Service```, with much more features and shorter code.
 
-# No more callbacks!
+# No more anonymous callbacks!
 
 As you all know, you can't make a network call on the UI thread, and on the other hand you can't touch UI elements on any other thread than this one. So you need to manage threading. For most library, threading is done using asynchronous methods and callback interfaces to implement. On the user side, it usually implies a lot of anonymous classes, with multiple methods to implement to manage different results such as ```onSuccess()```, ```onFailure()```, etc…
 
