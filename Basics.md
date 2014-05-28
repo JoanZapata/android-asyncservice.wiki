@@ -14,6 +14,8 @@ public class DemoService {
 
 **Rule #1:** By default, all methods in a Kiss service runs in a background thread, one after the other. It's a safe place to make network call, IO operations and other long running tasks.
 
+**Rule #2:** Keep in mind that if you return ```null``` from a method in a Kiss service, **no message** is sent back to the caller.
+
 ## Initialization
 
 You need to be aware that your service is **not a singleton**. This is because it needs to know at anytime where it has been injected, in other words who is the source of any message sent by your service. To avoid duplication of complex objects, all fields must be static. You can use ```@Init``` to initialize them, but make sure it's static too.
@@ -32,7 +34,7 @@ public class DemoService {
 }
 ```
 
-**Rule #2:** Because it's not a singleton, all field in a Kiss service should be static. To avoid confusion, a compile error will be thrown if you try to use a non-static field, or a non-static ```@Init``` method.
+**Rule #3:** Because it's not a singleton, all field in a Kiss service should be static. To avoid confusion, a compile error will be thrown if you try to use a non-static field, or a non-static ```@Init``` method.
 
 ## Context
 
@@ -81,6 +83,6 @@ By default, Step 3 and 4 are linked in a private box, that means you can only re
 
 ![Caller private box illustration](https://raw.githubusercontent.com/JoanZapata/android-kiss/master/graphics/wiki_private_caller_box.png)
 
-**Rule #3:** A caller only receive the messages originated from its own requests by default. If you want to receive results from anywhere, you can use ```@OnMessage(from = ALL)```. You can use that to make a global listener or logger for example.
+**Rule #4:** A caller only receive the messages originated from its own requests by default. If you want to receive results from anywhere, you can use ```@OnMessage(from = ALL)```. You can use that to make a global listener or logger for example.
 
 **Next step: [enhance your service](Enhance Service)!**
