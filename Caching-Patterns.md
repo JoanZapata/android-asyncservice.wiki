@@ -53,7 +53,7 @@ protected List<Contact> getContactsAsync() {
 
 That's **way too much**!
 
-Because it's a common pattern, Kiss has a dedicated annotation for it, so all of this become a one-liner.
+Kiss has a dedicated annotation for it, so all of this become a one-liner.
 
 ```java
 @CacheThenCall
