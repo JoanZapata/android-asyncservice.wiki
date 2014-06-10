@@ -17,6 +17,15 @@ public abstract class DemoService implements EnhancedService {
 
 So here it is. First you need to make your service ```abstract``` and implement ```EnhancedService```. This will add a few methods to your service. ```send(Object message)``` is one of them. It sends an event exactly as if it was the return of the method, and it's sent back to the caller like any other result.
 
+There is actually an annotation to shorten this code, called ```@Null``` : 
+
+```java
+@Null(UserNotFound.class)
+User getUser(String username){
+   return // ... 
+}
+```
+
 ## Caching
 
 Here's what ```EnhancedService``` adds to your service:
