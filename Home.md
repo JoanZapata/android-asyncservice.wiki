@@ -1,6 +1,6 @@
 # About Kiss
 
-**Kiss** is a library which helps you to manage ```threading```, ```cache```, and ```errors``` on Android in a declarative way, using annotations. That make your code a lot shorter, and it allows you to focus on the business code.
+**Kiss** is a library which helps you to manage ```threads```, ```cache```, and ```errors``` on Android in a declarative way, using annotations. That make your code a lot shorter, and it allows you to focus on the business code.
 
 ![Global kiss service position](https://raw.githubusercontent.com/JoanZapata/android-kiss/master/graphics/wiki_global.png)
 
