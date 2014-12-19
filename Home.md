@@ -1,8 +1,8 @@
-# About Kiss
+# About AsyncService
 
-**Kiss** is a library which helps you to manage ```threads```, ```cache```, and ```errors``` on Android in a declarative way, using annotations. That make your code a lot shorter, and it allows you to focus on the business code.
+**AsyncService** is a library which helps you to manage ```threads```, ```cache```, and ```errors``` on Android in a declarative way, using annotations. That make your code a lot shorter, and it allows you to focus on the business code.
 
-![Global kiss service position](https://raw.githubusercontent.com/JoanZapata/android-kiss/master/graphics/wiki_global.png)
+![Global AsyncService position](https://raw.githubusercontent.com/JoanZapata/android-kiss/master/graphics/wiki_global.png)
 
 It can be used for many purposes, but the lib has been developed for the very common situation where you need a layer between your activities and your rest client. It's an alternative to Android's ```AsyncTask```, ```Loader``` and/or ```Service```, with much more features and shorter code.
 
@@ -10,7 +10,7 @@ It can be used for many purposes, but the lib has been developed for the very co
 
 As you know as an Android developer, you can't make a network call on the UI thread, and on the other hand you can't touch UI elements on any other thread than this one. So you need to manage threading. For most library, threading is done using asynchronous methods and callback interfaces to implement. On the user side, it usually implies a lot of anonymous classes, with multiple methods to implement to manage different results such as ```onSuccess()```, ```onFailure()```, etc…
 
-**Kiss relies on messages**. The basic idea is that you call a method, and then you wait for it's return type to be sent as a message. Same goes for error handling.
+**AsyncService relies on messages**. The basic idea is that you call a method, and then you wait for it's return type to be sent as a message. Same goes for error handling.
 
 ```java
 void anyMethod(){
