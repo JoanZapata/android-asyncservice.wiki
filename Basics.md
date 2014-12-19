@@ -1,8 +1,8 @@
 ## First service
-Here's a basic Kiss service. All you need is a basic java class annotated with ```@KissService```:
+Here's a basic Kiss service. All you need is a basic java class annotated with ```@AsyncService```:
 
 ```java
-@KissService
+@AsyncService
 public class DemoService {
 
     public User getUser(String name) {
@@ -12,16 +12,16 @@ public class DemoService {
 }
 ```
 
-##### **Rule #1:** By default, all methods in a Kiss service runs in a background thread, one after the other. It's a safe place to make network call, IO operations and other long running tasks.
+##### **Rule #1:** By default, all methods in a AsyncService runs in a background thread, one after the other. It's a safe place to make network call, IO operations and other long running tasks.
 
-##### **Rule #2:** Keep in mind that if you return ```null``` from a method in a Kiss service, **no message** is sent back to the caller.
+##### **Rule #2:** Keep in mind that if you return ```null``` from a method in a AsyncService, **no message** is sent back to the caller.
 
 ## Initialization
 
 You need to be aware that your service is **not a singleton**. This is because it needs to know at anytime where it has been injected, in other words who is the source of any message sent by your service. To avoid duplication of complex objects, all fields must be static. You can use ```@Init``` to initialize them, but make sure it's static too.
 
 ```java
-@KissService
+@AsyncService
 public class DemoService {
 
    static RestClient restClient;
@@ -41,7 +41,7 @@ public class DemoService {
 If you need a context in your service, avoid creating a setter, it could be dangerous if you retain an ```Activity``` context statically. Using ```@ApplicationContext```, you're safe.
 
 ```java
-@KissService
+@AsyncService
 public class DemoService {
 
    @ApplicationContext
