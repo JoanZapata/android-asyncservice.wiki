@@ -1,9 +1,9 @@
 ## Usecase
 
-We'll take the following KissService as an example.
+We'll take the following AsyncService as an example.
 
 ```java
-@KissService
+@AsyncService
 public class MyService {
    ...
 
@@ -23,7 +23,7 @@ Let's rely on event once again.
 The global pattern to manage these kinds of errors would be the following:
 
 ```java
-@KissService
+@AsyncService
 public class MyService implements BaseService {
    ...
 
@@ -63,10 +63,10 @@ But the service's code is now very ugly with ```try..catch``` and ```if..else```
 
 ## Usage of @ErrorManagement
 
-Kiss generalizes the above pattern like this:
+AsyncService generalizes the above pattern like this:
 
 ```java
-@KissService(errorMapper = StatusCodeMapper.class)
+@AsyncService(errorMapper = StatusCodeMapper.class)
 public class MyService {
    ...
 
@@ -96,7 +96,7 @@ public class UsernameTakenError extends ErrorMessage {
 
 This code speaks from itself: the ```UsernameTakenError``` is constructed using the caller method parameters. And no worry, if you try to declare ```UsernameTakenError``` on a method with no "username" parameter, it will throw at compile time. No surprise in production.
 
-The only boilerplate code needed is the ```StatusCodeMapper``` declared at the ```@KissService``` annotation level. It makes a mapping between the thrown exception and an integer.
+The only boilerplate code needed is the ```StatusCodeMapper``` declared at the ```@AsyncService``` annotation level. It makes a mapping between the thrown exception and an integer.
 
 ```java
 public class StatusCodeMapper implements ErrorMapper {
