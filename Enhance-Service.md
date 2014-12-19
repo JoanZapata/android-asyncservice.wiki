@@ -1,9 +1,9 @@
 ## Send events
 
-In the previous example, you've seen how to create and use a Kiss service, with a basic method ```String getUser(String username)```. Only be able to send one single type of result is very limiting. What if you can't find the user? Returning null will never reach the activity back, as you learned with [rule #2](Basics#rule-2-keep-in-mind-that-if-you-return-null-from-a-method-in-a-kiss-service-no-message-is-sent-back-to-the-caller).
+In the previous example, you've seen how to create and use a AsyncService service, with a basic method ```String getUser(String username)```. Only be able to send one single type of result is very limiting. What if you can't find the user? Returning null will never reach the activity back, as you learned with [rule #2](Basics#rule-2-keep-in-mind-that-if-you-return-null-from-a-method-in-a-kiss-service-no-message-is-sent-back-to-the-caller).
 
 ```java
-@KissService
+@AsyncService
 public abstract class DemoService implements EnhancedService {
 
    User getUser(String username){
