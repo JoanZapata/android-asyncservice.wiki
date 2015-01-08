@@ -1,5 +1,5 @@
 ## First service
-Here's a basic AsyncService service. All you need is a basic java class annotated with ```@AsyncService```:
+Here's a basic AsyncService. All you need is a basic java class annotated with ```@AsyncService```:
 
 ```java
 @AsyncService
@@ -34,7 +34,7 @@ public class DemoService {
 }
 ```
 
-##### **Rule #3:** Because it's not a singleton, all field in an AsyncService service should be static. To avoid confusion, a compile error will be thrown if you try to use a non-static field, or a non-static ```@Init``` method.
+##### **Rule #3:** Because it's not a singleton, all field in an AsyncService should be static. To avoid confusion, a compile error will be thrown if you try to use a non-static field, or a non-static ```@Init``` method.
 
 ## Context
 
