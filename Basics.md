@@ -1,5 +1,5 @@
 ## First service
-Here's a basic Kiss service. All you need is a basic java class annotated with ```@AsyncService```:
+Here's a basic AsyncService service. All you need is a basic java class annotated with ```@AsyncService```:
 
 ```java
 @AsyncService
@@ -34,7 +34,7 @@ public class DemoService {
 }
 ```
 
-##### **Rule #3:** Because it's not a singleton, all field in a Kiss service should be static. To avoid confusion, a compile error will be thrown if you try to use a non-static field, or a non-static ```@Init``` method.
+##### **Rule #3:** Because it's not a singleton, all field in an AsyncService service should be static. To avoid confusion, a compile error will be thrown if you try to use a non-static field, or a non-static ```@Init``` method.
 
 ## Context
 
@@ -66,7 +66,7 @@ public class DemoActivity extends Activity {
       super.onCreate(bundle);
 
       // Step 2: Inject the service
-      Kiss.inject(this);
+      AsyncService.inject(this);
 
       // Step 3: Call one of your method on your service
       service.getUser("Joan");
@@ -81,7 +81,7 @@ public class DemoActivity extends Activity {
 ```
 By default, Step 3 and 4 are linked in a private box, that means you can only receive messages in response to method calls from the same activity.
 
-![Caller private box illustration](https://raw.githubusercontent.com/JoanZapata/android-kiss/master/graphics/wiki_private_caller_box.png)
+![Caller private box illustration](https://raw.githubusercontent.com/JoanZapata/android-asyncservice/master/graphics/wiki_private_caller_box.png)
 
 ##### **Rule #4:** A caller only receive the messages originated from its own requests by default. If you want to receive results from anywhere, you can use ```@OnMessage(from = ALL)```. You can use that to make a global listener or logger for example.
 
