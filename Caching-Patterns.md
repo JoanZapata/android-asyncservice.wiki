@@ -11,7 +11,7 @@ Let's say we want to retrieve the user contacts.
 ```java
 @AsyncService
 public class DemoService {
-   public List<Contact> getContacts(){
+   public Contacts getContacts(){
       return // …network operation
    }
 }
@@ -31,7 +31,7 @@ Here's the code.
 @Serial("CACHE") public void getContacts() {
 
     // 2: Check the cache, and send it if not empty
-    List<Contact> cache = getCachedList("CONTACTS", Contact.class);
+    Contacts cache = getCached("CONTACTS", Contacts.class);
     if (cache != null) send(cache);
 
     // 3: Make the actual network call
@@ -39,12 +39,12 @@ Here's the code.
 }
 
 // Implicit serial "DEFAULT"
-protected List<Contact> getContactsAsync() {
+protected Contacts getContactsAsync() {
     // 3bis: Make the network call
-    List<Contact> contacts = // …network operation
+    Contacts contacts = // …network operation
 
     // 4: Update the cache
-    cacheList("CONTACTS", contacts);
+    cache("CONTACTS", contacts);
 
     // 5: Send the result back to the caller
     return contacts;
@@ -57,7 +57,7 @@ AsyncService has a dedicated annotation for it, so all of this become a one-line
 
 ```java
 @CacheThenCall
-public List<Contact> getContacts(){
+public Contacts getContacts(){
    return // …network operation
 }
 ```
@@ -66,7 +66,7 @@ You're free to use the key you want for the cache. You can include parameter val
 
 ```java
 @CacheThenCall(key="CONTACTS:{group}")
-public List<Contact> getContacts(int group){
+public Contacts getContacts(int group){
    return // …network operation
 }
 ```
